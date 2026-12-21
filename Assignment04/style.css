@@ -1,0 +1,491 @@
+/* Sunbeam multi-page website — shared stylesheet.
+   Load after Bootstrap on all pages.
+   Add class="auth-page" to the body of login.html and register.html only.
+*/
+
+/* 1. General styles */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body{
+   margin: 0;
+    min-height: 100vh;
+ 
+
+}
+body:has(> .login-card){
+     margin: 0;
+    padding: 24px;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #102e49, #245680);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.site-container {
+    width: 84%;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.bg-light-grey {
+    background-color: #f2f5f9;
+}
+
+h2 {
+    font-size: clamp(26px, 1.9vw, 36px);
+    font-weight: 700;
+    margin: 0 0 10px;
+}
+
+/* 2. Navigation — preserves the existing custom navbar classes */
+.site-header {
+    background-color: #123456;
+}
+
+.site-header .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    padding: 22px 0;
+}
+
+.site-header .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: white;
+    text-decoration: none;
+    margin: 0;
+    padding: 0;
+}
+
+.brand strong {
+    display: block;
+    font-size: clamp(19px, 1.4vw, 26px);
+}
+
+.brand small {
+    display: block;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #ffbf3f;
+    color: #123456;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.site-header .nav-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.site-header .nav-link {
+    color: white;
+    font-size: 17px;
+    padding: 8px 12px;
+    text-decoration: none;
+}
+
+.site-header .nav-link:hover {
+    color: #ffbf3f;
+}
+
+/* 3. Hero section — local image, relative to this CSS file */
+.hero {
+    background-color: #123456;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        url("./images/college-photo.jpeg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    min-height: clamp(350px, 26.2vw, 500px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 48px 16px;
+    color: white;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 2.75vw, 52px);
+    font-weight: bold;
+    line-height: 1.2;
+    margin: 0 0 20px;
+}
+
+.hero p {
+    font-size: clamp(16px, 1.1vw, 21px);
+    margin: 0 auto 32px;
+    line-height: 1.6;
+}
+
+.hero .apply-btn {
+    display: inline-block;
+    background-color: #ffbf3f;
+    border: 1px solid #ffbf3f;
+    color: #123456;
+    padding: 14px 34px;
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.hero .apply-btn:hover {
+    background-color: #f0ae25;
+}
+
+/* 4. Courses and reusable cards
+   Existing Bootstrap row, col-md-4 and card markup still works. */
+.courses {
+    background-color: #f2f5f9;
+    padding: 68px 0 70px;
+}
+
+.section-description {
+    color: #666;
+    font-size: 18px;
+    margin: 0 0 42px;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.course-card {
+    background-color: white;
+    border: none;
+    border-bottom: 4px solid #ffb32c;
+    padding: 36px 28px;
+    border-radius: 13px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
+}
+
+.course-icon {
+    font-size: 46px;
+    margin-bottom: 14px;
+}
+
+.course-card h3 {
+    font-size: 22px;
+    font-weight: bold;
+    color: #123456;
+    margin: 0 0 12px;
+}
+
+.course-card p {
+    margin: 0;
+    font-size: 16px;
+    color: #555;
+    line-height: 1.6;
+}
+
+/* 5. Admission and Contact pages */
+.admission {
+    background-color: #e8eef5;
+    padding: 64px 16px 70px;
+}
+
+.enquiry-form {
+    background-color: white;
+    margin: 0 auto;
+    width: 100%;
+    min-width: 0;
+    max-width: 550px;
+    padding: 44px;
+    border-radius: 13px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
+}
+
+.form-field {
+    margin-bottom: 18px !important;
+}
+
+.enquiry-form .form-label {
+    display: block;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #123456;
+}
+
+.enquiry-form .form-control,
+.enquiry-form .form-select {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    font-family: inherit;
+    font-size: 16px;
+    color: #333;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: white;
+}
+
+.enquiry-form .form-control:focus,
+.enquiry-form .form-select:focus {
+    border-color: #123456;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(18, 52, 86, 0.12);
+}
+
+.enquiry-form textarea {
+    resize: vertical;
+}
+
+.enquiry-form .submit-btn {
+    width: 100%;
+    color: white;
+    background-color: #123456;
+    border: 1px solid #123456;
+    border-radius: 5px;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.enquiry-form .submit-btn:hover {
+    background-color: #0b2540;
+    color: white;
+}
+
+.form-status {
+    color: #237343;
+    text-align: center;
+    margin: 16px 0 0;
+}
+
+/* Admission step numbers and contact icons */
+.step-number {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+/* 6. Login and Registration ONLY.
+   Never set these layout rules on the body of every page. */
+body.auth-page {
+    margin: 0;
+    padding: 24px;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #102e49, #245680);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-card {
+    background-color: white;
+    width: 100%;
+    max-width: 420px;
+    min-width: 0;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.login-card h1,
+.login-card h2 {
+    text-align: center;
+    color: #102e49;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0 0 10px;
+}
+
+.login-card p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* Standard label styling. The lable selector temporarily supports
+   the typo in the older login markup; correct it to label in HTML. */
+.login-card label,
+.login-card lable {
+    display: block;
+    font-weight: 600;
+    color: #102e49;
+    margin-bottom: 6px;
+}
+
+.login-card input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.login-card form > input,
+.login-card .form-group {
+    margin-bottom: 16px;
+}
+
+.login-card input:focus {
+    outline: none;
+    border-color: #245680;
+    box-shadow: 0 0 0 3px rgba(36, 86, 128, 0.15);
+}
+
+.login-card button {
+    width: 100%;
+    padding: 12px;
+    background-color: #ffc107;
+    color: #102e49;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.login-card button:hover {
+    background-color: #e0a800;
+    color: #102e49;
+}
+
+.login-card a {
+    color: #245680;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.login-card a:hover {
+    text-decoration: underline;
+}
+
+.login-card form p,
+.login-card .account-link {
+    margin-top: 20px;
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+/* 7. Contact footer */
+.site-footer {
+    background-color: #123456;
+    color: white;
+    padding: 34px 18px;
+    font-size: 16px;
+}
+
+.site-footer h3 {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 0 0 10px;
+}
+
+.site-footer p {
+    margin: 4px 0;
+}
+
+.site-footer hr {
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    margin: 24px 0;
+}
+
+.site-footer .copyright {
+    margin: 0;
+}
+
+/* 8. Responsive styles */
+@media (max-width: 992px) {
+    .site-container {
+        width: 92%;
+    }
+
+    .site-header .navbar,
+    .nav-menu {
+        justify-content: center;
+    }
+
+    .course-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .logo {
+        width: 44px;
+        height: 44px;
+        font-size: 22px;
+    }
+
+    .brand small {
+        font-size: 11px;
+    }
+
+    .site-header .nav-link {
+        font-size: 14px;
+        padding: 6px;
+    }
+
+    .desktop-break {
+        display: none;
+    }
+
+    .hero {
+        min-height: 350px;
+    }
+
+    .courses,
+    .admission {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .section-description {
+        font-size: 16px;
+        margin-bottom: 24px;
+    }
+
+    .enquiry-form {
+        padding: 24px;
+    }
+
+    body.auth-page {
+        padding: 16px;
+    }
+
+    .login-card {
+        padding: 24px;
+    }
+}
